@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">AWS architecture for the distributed inference assignment</title>
+  <desc id="desc">Public internet reaches only the API gateway in the public subnet. The gateway proxies to a private iii engine. The TypeScript caller worker and Python inference worker communicate with the engine through private RPC.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#235789"/>
+    </marker>
+    <style>
+      .bg { fill: #f7f9fc; }
+      .vpc { fill: #ffffff; stroke: #1f3b4d; stroke-width: 3; }
+      .public { fill: #e7f3ff; stroke: #2f80ed; stroke-width: 2; }
+      .private { fill: #eef8ef; stroke: #219653; stroke-width: 2; }
+      .node { fill: #ffffff; stroke: #263238; stroke-width: 2; rx: 12; }
+      .gateway { fill: #fff8e1; stroke: #f2994a; }
+      .engine { fill: #eef2ff; stroke: #4f46e5; }
+      .worker { fill: #f0fdf4; stroke: #16a34a; }
+      .label { font: 700 22px Arial, sans-serif; fill: #102030; }
+      .sub { font: 16px Arial, sans-serif; fill: #334155; }
+      .small { font: 14px Arial, sans-serif; fill: #475569; }
+      .flow { stroke: #235789; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .nat { stroke: #c05621; stroke-width: 3; fill: none; stroke-dasharray: 8 7; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="720"/>
+  <text class="label" x="48" y="52">Distributed Inference Deployment</text>
+  <text class="sub" x="48" y="82">Only the gateway is public. Engine and workers stay in a private subnet.</text>
+
+  <rect class="vpc" x="40" y="110" width="1120" height="560" rx="18"/>
+  <text class="label" x="70" y="150">AWS VPC 10.42.0.0/16</text>
+
+  <rect class="public" x="70" y="180" width="420" height="430" rx="16"/>
+  <text class="label" x="96" y="220">Public Subnet 10.42.1.0/24</text>
+  <text class="small" x="96" y="246">Internet route through Internet Gateway</text>
+
+  <rect class="private" x="540" y="180" width="590" height="430" rx="16"/>
+  <text class="label" x="566" y="220">Private Subnet 10.42.10.0/24</text>
+  <text class="small" x="566" y="246">No public IPs on engine or workers</text>
+
+  <rect class="node gateway" x="130" y="315" width="300" height="145" rx="12"/>
+  <text class="label" x="162" y="352">API Gateway VM</text>
+  <text class="sub" x="162" y="382">nginx reverse proxy</text>
+  <text class="sub" x="162" y="410">NAT instance for private egress</text>
+  <text class="small" x="162" y="438">Inbound: 80 public, 22 admin CIDR</text>
+
+  <rect class="node engine" x="675" y="300" width="300" height="150" rx="12"/>
+  <text class="label" x="708" y="338">iii Engine VM</text>
+  <text class="sub" x="708" y="368">ws://engine:49134</text>
+  <text class="sub" x="708" y="396">http://engine:3111</text>
+  <text class="small" x="708" y="426">Queue, state, HTTP trigger</text>
+
+  <rect class="node worker" x="610" y="505" width="235" height="95" rx="12"/>
+  <text class="label" x="635" y="542">Caller Worker</text>
+  <text class="sub" x="635" y="572">TypeScript RPC bridge</text>
+
+  <rect class="node worker" x="880" y="505" width="220" height="95" rx="12"/>
+  <text class="label" x="906" y="542">Inference Worker</text>
+  <text class="sub" x="906" y="572">Python GGUF model</text>
+
+  <text class="sub" x="82" y="300">Internet client</text>
+  <path class="flow" d="M85,330 C95,380 105,385 130,385"/>
+  <text class="small" x="82" y="365">POST /v1/chat/completions</text>
+
+  <path class="flow" d="M430,385 C520,385 590,375 675,375"/>
+  <text class="small" x="475" y="362">HTTP proxy to :3111</text>
+
+  <path class="flow" d="M720,505 C720,470 750,455 795,450"/>
+  <text class="small" x="588" y="484">register trigger</text>
+
+  <path class="flow" d="M975,505 C970,470 940,455 875,450"/>
+  <text class="small" x="925" y="484">RPC function</text>
+
+  <path class="flow" d="M845,555 C865,555 870,555 880,555"/>
+  <text class="small" x="756" y="635">caller triggers inference::run_inference over private RPC</text>
+
+  <path class="nat" d="M720,265 C520,250 380,250 310,315"/>
+  <text class="small" x="368" y="248">Outbound updates/model downloads through gateway NAT</text>
+</svg>
+

@@ -1,0 +1,10 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "Explain private subnets in one short paragraph."
+    }
+  ],
+  "max_new_tokens": 96,
+  "temperature": 0.2
+}

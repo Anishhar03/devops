@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">Request flow through the API gateway, iii engine, caller worker, and inference worker</title>
+  <desc id="desc">A client posts chat messages to nginx. nginx forwards to iii-http. iii dispatches to the TypeScript caller worker, which triggers the Python inference worker and returns an OpenAI-style JSON response.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#1d4ed8"/>
+    </marker>
+    <style>
+      .bg { fill: #fbfcfe; }
+      .lane { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 2; }
+      .head { fill: #e0f2fe; stroke: #0369a1; stroke-width: 2; }
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 2; rx: 10; }
+      .step { fill: #ecfdf5; stroke: #059669; stroke-width: 2; rx: 10; }
+      .text { font: 16px Arial, sans-serif; fill: #0f172a; }
+      .title { font: 700 22px Arial, sans-serif; fill: #0f172a; }
+      .small { font: 14px Arial, sans-serif; fill: #475569; }
+      .line { stroke: #1d4ed8; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .return { stroke: #0f766e; stroke-width: 3; fill: none; marker-end: url(#arrow); stroke-dasharray: 8 6; }
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="650"/>
+  <text class="title" x="50" y="45">End-to-End Inference Request Flow</text>
+  <text class="small" x="50" y="72">The public request is converted into private worker RPC and returned as JSON.</text>
+
+  <rect class="lane" x="50" y="105" width="200" height="475" rx="12"/>
+  <rect class="head" x="50" y="105" width="200" height="60" rx="12"/>
+  <text class="title" x="92" y="143">Client</text>
+
+  <rect class="lane" x="290" y="105" width="200" height="475" rx="12"/>
+  <rect class="head" x="290" y="105" width="200" height="60" rx="12"/>
+  <text class="title" x="330" y="143">Gateway</text>
+
+  <rect class="lane" x="530" y="105" width="200" height="475" rx="12"/>
+  <rect class="head" x="530" y="105" width="200" height="60" rx="12"/>
+  <text class="title" x="585" y="143">Engine</text>
+
+  <rect class="lane" x="770" y="105" width="200" height="475" rx="12"/>
+  <rect class="head" x="770" y="105" width="200" height="60" rx="12"/>
+  <text class="title" x="808" y="143">Caller</text>
+
+  <rect class="lane" x="1010" y="105" width="140" height="475" rx="12"/>
+  <rect class="head" x="1010" y="105" width="140" height="60" rx="12"/>
+  <text class="title" x="1030" y="143">Model</text>
+
+  <rect class="box" x="75" y="215" width="150" height="70" rx="10"/>
+  <text class="text" x="92" y="245">JSON chat</text>
+  <text class="small" x="92" y="267">messages, tokens</text>
+
+  <rect class="step" x="315" y="215" width="150" height="70" rx="10"/>
+  <text class="text" x="340" y="245">nginx</text>
+  <text class="small" x="326" y="267">reverse proxy</text>
+
+  <rect class="step" x="555" y="215" width="150" height="70" rx="10"/>
+  <text class="text" x="578" y="245">iii-http</text>
+  <text class="small" x="575" y="267">HTTP trigger</text>
+
+  <rect class="step" x="795" y="215" width="150" height="70" rx="10"/>
+  <text class="text" x="808" y="245">Validate body</text>
+  <text class="small" x="808" y="267">call RPC</text>
+
+  <rect class="step" x="1025" y="215" width="110" height="70" rx="10"/>
+  <text class="text" x="1045" y="245">Generate</text>
+  <text class="small" x="1038" y="267">tokens</text>
+
+  <path class="line" d="M225,250 H315"/>
+  <text class="small" x="240" y="235">HTTP</text>
+  <path class="line" d="M465,250 H555"/>
+  <text class="small" x="482" y="235">private HTTP</text>
+  <path class="line" d="M705,250 H795"/>
+  <text class="small" x="720" y="235">trigger</text>
+  <path class="line" d="M945,250 H1025"/>
+  <text class="small" x="960" y="235">RPC</text>
+
+  <path class="return" d="M1025,350 H945"/>
+  <path class="return" d="M795,350 H705"/>
+  <path class="return" d="M555,350 H465"/>
+  <path class="return" d="M315,350 H225"/>
+  <text class="small" x="70" y="385">OpenAI-style JSON response with choices, usage, latency</text>
+
+  <rect class="box" x="555" y="455" width="510" height="70" rx="10"/>
+  <text class="text" x="580" y="485">Critical safety property</text>
+  <text class="small" x="580" y="508">Only gateway port 80 is public. RPC and model traffic never leave the private subnet.</text>
+</svg>
+

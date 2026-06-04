@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Deployment workflow from local machine to AWS VMs</title>
+  <desc id="desc">Terraform provisions network and VMs. The deploy script packages the repository, copies it through SSH, installs systemd services, and the smoke test calls the public endpoint.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#334155"/>
+    </marker>
+    <style>
+      .bg { fill: #ffffff; }
+      .box { fill: #f8fafc; stroke: #334155; stroke-width: 2; rx: 12; }
+      .done { fill: #ecfdf5; stroke: #059669; stroke-width: 2; rx: 12; }
+      .title { font: 700 22px Arial, sans-serif; fill: #0f172a; }
+      .text { font: 16px Arial, sans-serif; fill: #1e293b; }
+      .small { font: 14px Arial, sans-serif; fill: #475569; }
+      .line { stroke: #334155; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect class="bg" width="1200" height="520"/>
+  <text class="title" x="50" y="52">Reproducible Deployment Workflow</text>
+  <text class="small" x="50" y="78">Everything can be destroyed and rebuilt from the repository.</text>
+
+  <rect class="box" x="55" y="155" width="180" height="130" rx="12"/>
+  <text class="title" x="88" y="195">1. Configure</text>
+  <text class="text" x="78" y="228">terraform.tfvars</text>
+  <text class="small" x="78" y="252">region, key, admin CIDR</text>
+
+  <rect class="box" x="285" y="155" width="180" height="130" rx="12"/>
+  <text class="title" x="325" y="195">2. Terraform</text>
+  <text class="text" x="313" y="228">init, plan, apply</text>
+  <text class="small" x="313" y="252">VPC, routes, EC2, SGs</text>
+
+  <rect class="box" x="515" y="155" width="180" height="130" rx="12"/>
+  <text class="title" x="562" y="195">3. Bundle</text>
+  <text class="text" x="545" y="228">deploy.sh</text>
+  <text class="small" x="545" y="252">tar repo and copy</text>
+
+  <rect class="box" x="745" y="155" width="180" height="130" rx="12"/>
+  <text class="title" x="788" y="195">4. Install</text>
+  <text class="text" x="775" y="228">systemd services</text>
+  <text class="small" x="775" y="252">engine and workers</text>
+
+  <rect class="done" x="975" y="155" width="180" height="130" rx="12"/>
+  <text class="title" x="1018" y="195">5. Verify</text>
+  <text class="text" x="1005" y="228">smoke_test.sh</text>
+  <text class="small" x="1005" y="252">JSON response</text>
+
+  <path class="line" d="M235,220 H285"/>
+  <path class="line" d="M465,220 H515"/>
+  <path class="line" d="M695,220 H745"/>
+  <path class="line" d="M925,220 H975"/>
+
+  <rect class="box" x="185" y="350" width="830" height="80" rx="12"/>
+  <text class="text" x="220" y="386">Rollback and teardown</text>
+  <text class="small" x="220" y="412">Services can be restarted through systemd; the full cloud stack can be removed with terraform destroy.</text>
+</svg>
+

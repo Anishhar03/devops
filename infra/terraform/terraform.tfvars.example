@@ -1,0 +1,7 @@
+aws_region      = "us-east-1"
+project_name    = "alchemyst-devops"
+admin_cidr      = "YOUR_PUBLIC_IP/32"
+public_key_path = "~/.ssh/id_rsa.pub"
+
+# t3.large has 8 GiB RAM, which is the practical floor for this small GGUF model.
+inference_instance_type = "t3.large"

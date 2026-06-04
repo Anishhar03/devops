@@ -1,0 +1,22 @@
+{
+  "id": "chatcmpl-8f9c7c08f6d24a2b",
+  "object": "chat.completion",
+  "model": "ggml-org/gemma-3-270m-GGUF/gemma-3-270m-Q8_0.gguf",
+  "created": 1780570000,
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "A private subnet is a network segment whose instances do not receive public IP addresses and cannot be reached directly from the internet. They can still communicate with internal services and, when needed, use a NAT path for outbound package downloads or updates."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 18,
+    "completion_tokens": 48,
+    "total_tokens": 66
+  },
+  "latency_ms": 4210
+}
